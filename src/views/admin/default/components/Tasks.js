@@ -15,7 +15,7 @@ import Card from "components/card/Card.js";
 import React from "react";
 // --- NOUVEAU: Import du "cerveau" ---
 import { useAuth } from "contexts/AuthContext";
-import { MdCheckBox, MdDragIndicator, MdDelete } from "react-icons/md";
+import { MdDelete } from "react-icons/md";
 
 export default function Tasks({ onTaskChange, ...rest }) {
   // --- NOUVEAU: Connexion au "cerveau" ---
@@ -113,7 +113,7 @@ export default function Tasks({ onTaskChange, ...rest }) {
     if (token) { // On ne charge les tâches que si le token existe
       fetchTasks();
     }
-  }, [token]); // Se déclenche quand le token apparaît
+  }, [token, fetchTasks]); // Ajout de fetchTasks dans les dépendances
 
   // Chakra Color Mode
   const textColor = useColorModeValue("secondaryGray.900", "white");
